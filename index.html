@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buca-Viajes | Eco-Turismo y Aventura Sostenible</title>
+    <style>
+        :root {
+            --verde-oscuro: #1b4332;
+            --verde-medio: #2d6a4f;
+            --verde-claro: #52b788;
+            --arena: #f8f9fa;
+            --texto: #2b2d42;
+            --blanco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--arena);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--verde-oscuro);
+            color: var(--blanco);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--verde-claro);
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--verde-claro);
+        }
+
+        /* Portada Hero */
+        .hero {
+            background: linear-gradient(rgba(27, 67, 50, 0.7), rgba(27, 67, 50, 0.7)),
+                url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--blanco);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--verde-claro);
+            color: var(--verde-oscuro);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #74c69d;
+            transform: translateY(-2px);
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 4rem 8%;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--verde-oscuro);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitulo-seccion {
+            text-align: center;
+            color: #555;
+            margin-bottom: 3rem;
+        }
+
+        /* Nosotros */
+        .nosotros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nosotros-texto h3 {
+            color: var(--verde-medio);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .valores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .valor-card {
+            background: var(--blanco);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--verde-claro);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Paquetes / Rutas */
+        .paquetes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .etiqueta {
+            background-color: #d8f3dc;
+            color: var(--verde-oscuro);
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+
+        .card h3 {
+            color: var(--verde-oscuro);
+            margin-bottom: 0.5rem;
+        }
+
+        .precio {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--verde-medio);
+            margin: 1rem 0;
+        }
+
+        /* Contacto */
+        .contacto-contenedor {
+            background: var(--blanco);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-grupo {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-grupo label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .form-grupo input,
+        .form-grupo select,
+        .form-grupo textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .mensaje-exito {
+            display: none;
+            background-color: #d8f3dc;
+            color: var(--verde-oscuro);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: var(--verde-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <div class="logo">Buca-<span>Viajes</span></div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#destinos">Rutas Eco</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- Portada -->
+    <section id="inicio" class="hero">
+        <h1>Explora la naturaleza sin dejar huella</h1>
+        <p>Descubre experiencias de ecoturismo responsables, senderismo guiado y reservas naturales protegidas con
+            Buca-Viajes.</p>
+        <a href="#destinos" class="btn">Ver Rutas Disponibles</a>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros">
+        <h2 class="titulo-seccion">¿Quiénes Somos?</h2>
+        <p class="subtitulo-seccion">Turismo consciente que conecta viajeros con comunidades locales</p>
+        <div class="nosotros-grid">
+            <div class="nosotros-texto">
+                <h3>Nuestra Misión</h3>
+                <p>En <strong>Buca-Viajes Eco-Turismo</strong> diseñamos expediciones de bajo impacto ambiental.
+                    Trabajamos directamente con guías comunitarios para conservar los ecosistemas y promover una
+                    economía justa en cada destino que visitamos.</p>
+                <div class="valores">
+                    <div class="valor-card">
+                        <h4>🌿 Cero Plásticos</h4>
+                        <p>Fomentamos expediciones libres de residuos de un solo uso.</p>
+                    </div>
+                    <div class="valor-card">
+                        <h4>🤝 Apoyo Local</h4>
+                        <p>El 80% de cada paquete beneficia directamente a familias anfitrionas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinos y Paquetes -->
+    <section id="destinos" style="background-color: #eef5f0;">
+        <h2 class="titulo-seccion">Rutas de Eco-Turismo</h2>
+        <p class="subtitulo-seccion">Elige tu próxima aventura sostenible</p>
+
+        <div class="paquetes-grid">
+            <!-- Tarjeta 1 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80"
+                    alt="Bosque de Niebla">
+                <div class="card-body">
+                    <div>
+                        <span class="etiqueta">Senderismo • 1 Día</span>
+                        <h3>Ruta del Bosque de Niebla</h3>
+                        <p>Caminata interpretativa de flora y fauna nativa, avistamiento de aves al amanecer y desayuno
+                            orgánico comunitario.</p>
+                    </div>
+                    <div>
+                        <div class="precio">$850 MXN / persona</div>
+                        <a href="#contacto" class="btn" onclick="seleccionarRuta('Ruta del Bosque de Niebla')">Solicitar
+                            Información</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+                    alt="Manglares y Kayak">
+                <div class="card-body">
+                    <div>
+                        <span class="etiqueta">Acuático • 2 Días / 1 Noche</span>
+                        <h3>Travesía en Manglares y Kayak</h3>
+                        <p>Recorrido silencioso en kayak por canales naturales, liberación de tortugas en temporada y
+                            campamento ecológico.</p>
+                    </div>
+                    <div>
+                        <div class="precio">$1,950 MXN / persona</div>
+                        <a href="#contacto" class="btn"
+                            onclick="seleccionarRuta('Travesía en Manglares y Kayak')">Solicitar Información</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
+                    alt="Cabañas en la Montaña">
+                <div class="card-body">
+                    <div>
+                        <span class="etiqueta">Montaña • Fin de Semana</span>
+                        <h3>Santuario y Cabañas Sustentables</h3>
+                        <p>Hospedaje en cabañas con energía solar, taller de agricultura orgánica, cascadas escondidas y
+                            observación astronómica.</p>
+                    </div>
+                    <div>
+                        <div class="precio">$2,600 MXN / persona</div>
+                        <a href="#contacto" class="btn"
+                            onclick="seleccionarRuta('Santuario y Cabañas Sustentables')">Solicitar Información</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+        <h2 class="titulo-seccion">Contáctanos</h2>
+        <p class="subtitulo-seccion">Resolvemos tus dudas sobre fechas, equipamiento y grupos escolares</p>
+
+        <div class="contacto-contenedor">
+            <form id="formContacto" onsubmit="enviarFormulario(event)">
+                <div class="form-grupo">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Sofía Hernández">
+                </div>
+                <div class="form-grupo">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" required placeholder="ejemplo@correo.com">
+                </div>
+                <div class="form-grupo">
+                    <label for="ruta">Ruta de interés</label>
+                    <select id="ruta">
+                        <option value="Ruta del Bosque de Niebla">Ruta del Bosque de Niebla</option>
+                        <option value="Travesía en Manglares y Kayak">Travesía en Manglares y Kayak</option>
+                        <option value="Santuario y Cabañas Sustentables">Santuario y Cabañas Sustentables</option>
+                    </select>
+                </div>
+                <div class="form-grupo">
+                    <label for="mensaje">Mensaje o fecha estimada</label>
+                    <textarea id="mensaje" rows="4" required placeholder="Escribe aquí tus preguntas..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Enviar Consulta</button>
+                <div id="mensajeExito" class="mensaje-exito">
+                    ¡Gracias por escribir a Buca-Viajes! Hemos recibido tu consulta y te responderemos pronto.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p><strong>Buca-Viajes Eco-Turismo</strong> • Viaja responsable, conserva el planeta.</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Proyecto Informativo • Tel: (55) 1234-5678 •
+            contacto@buca-viajes.com</p>
+    </footer>
+
+    <script>
+        function seleccionarRuta(nombreRuta) {
+            document.getElementById('ruta').value = nombreRuta;
+        }
+
+        function enviarFormulario(event) {
+            event.preventDefault();
+            document.getElementById('mensajeExito').style.display = 'block';
+            document.getElementById('formContacto').reset();
+        }
+    </script>
+
+</body>
+
+</html>
