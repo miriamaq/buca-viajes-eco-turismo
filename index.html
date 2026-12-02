@@ -3,23 +3,36 @@
 
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buca-Viajes | Eco-Turismo y Aventura Sostenible</title>
+    <title>BUCA Viajes Eco-Turísticos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --verde-oscuro: #1b4332;
-            --verde-medio: #2d6a4f;
-            --verde-claro: #52b788;
-            --arena: #f8f9fa;
-            --texto: #2b2d42;
-            --blanco: #ffffff;
+            --verde-bosque: #123524;
+            --verde-hoja: #4d7c2b;
+            --verde-lima: #6ea33c;
+            --dorado-ala: #9e7638;
+            --crema-fondo: #f9f8f3;
+            --crema-tarjeta: #ffffff;
+            --verde-suave: #edf3ea;
+            --texto-principal: #1e2923;
+            --texto-secundario: #526058;
+            --borde-sutil: #dce5d8;
+            --sombra-suave: 0 10px 30px rgba(18, 53, 36, 0.08);
+            --sombra-hover: 0 18px 40px rgba(18, 53, 36, 0.15);
+            --whatsapp-verde: #25d366;
+            --whatsapp-oscuro: #1da851;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         html {
@@ -27,253 +40,1074 @@
         }
 
         body {
-            background-color: var(--arena);
-            color: var(--texto);
-            line-height: 1.6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--crema-fondo);
+            color: var(--texto-principal);
+            line-height: 1.65;
+            overflow-x: hidden;
         }
 
-        /* Navegación */
+        h1,
+        h2,
+        h3,
+        .fuente-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Barra Superior */
         header {
-            background-color: var(--verde-oscuro);
-            color: var(--blanco);
-            padding: 1rem 5%;
+            background-color: rgba(249, 248, 243, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--borde-sutil);
+            padding: 0.75rem 6%;
             position: sticky;
             top: 0;
             z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            transition: box-shadow 0.3s ease;
         }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            letter-spacing: 1px;
+        header.scrolled {
+            box-shadow: 0 4px 20px rgba(18, 53, 36, 0.09);
         }
 
-        .logo span {
-            color: var(--verde-claro);
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--crema-fondo);
+            border: 1.5px solid var(--borde-sutil);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(18, 53, 36, 0.08);
+            transition: transform 0.25s ease;
+        }
+
+        .logo-box:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 2px;
+        }
+
+        .logo-texto {
+            display: flex;
+            flex-direction: column;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--verde-bosque);
+            line-height: 1;
+            letter-spacing: 0.8px;
+        }
+
+        .logo-texto span {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--verde-hoja);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
         }
 
         nav a {
-            color: var(--blanco);
             text-decoration: none;
-            margin-left: 1.5rem;
-            font-weight: 500;
-            transition: color 0.3s;
+            color: var(--verde-bosque);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.25s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--dorado-ala);
+            transition: width 0.3s ease;
         }
 
         nav a:hover {
-            color: var(--verde-claro);
+            color: var(--verde-hoja);
         }
 
-        /* Portada Hero */
-        .hero {
-            background: linear-gradient(rgba(27, 67, 50, 0.7), rgba(27, 67, 50, 0.7)),
-                url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
-            height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: var(--blanco);
-            padding: 0 20px;
+        nav a:hover::after {
+            width: 100%;
         }
 
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            max-width: 800px;
+        .btn-nav {
+            background-color: var(--verde-bosque);
+            color: #ffffff !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
         }
 
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 600px;
+        .btn-nav::after {
+            display: none;
         }
 
-        .btn {
-            background-color: var(--verde-claro);
-            color: var(--verde-oscuro);
-            padding: 12px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s, transform 0.2s;
-            display: inline-block;
+        .btn-nav:hover {
+            background-color: var(--verde-hoja);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
             border: none;
+            font-size: 1.6rem;
+            color: var(--verde-bosque);
             cursor: pointer;
         }
 
-        .btn:hover {
-            background-color: #74c69d;
+        /* Portada Hero con SVG Integrado */
+        .hero {
+            position: relative;
+            min-height: 86vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 6%;
+            background: linear-gradient(105deg, rgba(18, 53, 36, 0.92) 0%, rgba(18, 53, 36, 0.76) 55%, rgba(18, 53, 36, 0.55) 100%),
+                url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+            color: #ffffff;
+        }
+
+        .hero-layout {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.4rem;
+            color: #e4f0df;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            line-height: 1.12;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #e2eae5;
+            margin-bottom: 2.2rem;
+            max-width: 620px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Tarjeta Visual del Colibrí SVG en la Portada */
+        .hero-emblema-card {
+            background: rgba(249, 248, 243, 0.96);
+            color: var(--verde-bosque);
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            text-align: center;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            max-width: 340px;
+            justify-self: end;
+            width: 100%;
+        }
+
+        .hero-colibri-svg {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 0.6rem auto;
+            display: block;
+            overflow: visible;
+        }
+
+        .hero-emblema-card:hover .portada-ala-colibri {
+            transform-origin: 35px 46px;
+            animation: aleteoPortada 0.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes aleteoPortada {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(-8deg);
+            }
+        }
+
+        .hero-emblema-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--verde-bosque);
+            letter-spacing: 1px;
+        }
+
+        .hero-emblema-sub {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--verde-hoja);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .hero-emblema-nota {
+            font-size: 0.86rem;
+            color: #1f201f !important;
+            margin-top: 0.8rem;
+            line-height: 1.45;
+        }
+
+        .btn-primary {
+            background-color: var(--verde-lima);
+            color: #ffffff;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(110, 163, 60, 0.35);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--verde-hoja);
             transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: #ffffff;
+            color: var(--verde-bosque);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-verde);
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-oscuro);
+            transform: translateY(-2px);
+        }
+
+        /* Franja de Métricas y Confianza */
+        .stats-bar {
+            background-color: var(--verde-bosque);
+            color: #ffffff;
+            padding: 2.2rem 6%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+            border-top: 3px solid var(--dorado-ala);
+        }
+
+        .stat-item h3 {
+            font-size: 2.1rem;
+            color: #b7e49e;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: #d6e2db;
+            font-weight: 500;
         }
 
         /* Secciones Generales */
         section {
-            padding: 4rem 8%;
+            padding: 5.5rem 6%;
         }
 
-        .titulo-seccion {
+        .section-header {
             text-align: center;
-            font-size: 2.2rem;
-            color: var(--verde-oscuro);
+            max-width: 740px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .section-tag {
+            color: var(--dorado-ala);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            display: block;
             margin-bottom: 0.5rem;
         }
 
-        .subtitulo-seccion {
-            text-align: center;
-            color: #555;
-            margin-bottom: 3rem;
+        .section-title {
+            font-size: clamp(2rem, 3.2vw, 2.75rem);
+            color: var(--verde-bosque);
+            line-height: 1.2;
+            margin-bottom: 0.9rem;
         }
 
-        /* Nosotros */
-        .nosotros-grid {
+        .section-desc {
+            color: var(--texto-secundario);
+            font-size: 1.05rem;
+        }
+
+        /* Sección Esencia / Nosotros */
+        .esencia-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3.5rem;
             align-items: center;
         }
 
-        .nosotros-texto h3 {
-            color: var(--verde-medio);
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
+        .esencia-texto p {
+            margin-bottom: 1.2rem;
+            color: var(--texto-secundario);
+            font-size: 1.05rem;
         }
 
-        .valores {
+        .valores-lista {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
             margin-top: 2rem;
         }
 
-        .valor-card {
-            background: var(--blanco);
-            padding: 1.5rem;
-            border-radius: 10px;
-            border-left: 5px solid var(--verde-claro);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        .valor-box {
+            background: var(--crema-tarjeta);
+            padding: 1.3rem;
+            border-radius: 14px;
+            border: 1px solid var(--borde-sutil);
+            box-shadow: var(--sombra-suave);
         }
 
-        /* Paquetes / Rutas */
-        .paquetes-grid {
+        .valor-box strong {
+            display: block;
+            color: var(--verde-bosque);
+            font-size: 1.05rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .valor-box span {
+            font-size: 0.9rem;
+            color: var(--texto-secundario);
+        }
+
+        .esencia-visual {
+            position: relative;
+        }
+
+        .esencia-visual img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: var(--sombra-hover);
+        }
+
+        .sello-flotante {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--crema-tarjeta);
+            padding: 1.2rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--sombra-hover);
+            border-left: 5px solid var(--dorado-ala);
+            max-width: 260px;
+        }
+
+        .sello-flotante strong {
+            color: var(--verde-bosque);
+            display: block;
+            font-size: 1rem;
+        }
+
+        .sello-flotante small {
+            color: var(--texto-secundario);
+            font-size: 0.85rem;
+        }
+
+        /* Destinos / 4 Rutas */
+        .destinos-section {
+            background-color: var(--verde-suave);
+        }
+
+        .filtros-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .filtro-pill {
+            background: var(--crema-tarjeta);
+            color: var(--verde-bosque);
+            border: 1.5px solid var(--borde-sutil);
+            padding: 9px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filtro-pill:hover,
+        .filtro-pill.active {
+            background: var(--verde-bosque);
+            color: #ffffff;
+            border-color: var(--verde-bosque);
+        }
+
+        .rutas-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
             gap: 2rem;
         }
 
-        .card {
-            background: var(--blanco);
-            border-radius: 12px;
+        .ruta-card {
+            background: var(--crema-tarjeta);
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s;
+            border: 1px solid var(--borde-sutil);
+            box-shadow: var(--sombra-suave);
             display: flex;
             flex-direction: column;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
         }
 
-        .card:hover {
-            transform: translateY(-6px);
+        .ruta-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-hover);
         }
 
-        .card img {
+        .ruta-img {
+            position: relative;
+            height: 215px;
+            overflow: hidden;
+        }
+
+        .ruta-img img {
             width: 100%;
-            height: 200px;
+            height: 100%;
             object-fit: cover;
+            transition: transform 0.5s ease;
         }
 
-        .card-body {
-            padding: 1.5rem;
+        .ruta-card:hover .ruta-img img {
+            transform: scale(1.06);
+        }
+
+        .badge-zona {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(18, 53, 36, 0.9);
+            color: #ffffff;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .badge-duracion {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(249, 248, 243, 0.95);
+            color: var(--verde-bosque);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .ruta-body {
+            padding: 1.6rem;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
-        .etiqueta {
-            background-color: #d8f3dc;
-            color: var(--verde-oscuro);
-            font-size: 0.8rem;
-            font-weight: bold;
-            padding: 4px 10px;
-            border-radius: 15px;
-            display: inline-block;
-            margin-bottom: 0.8rem;
+        .ruta-subtitulo {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--dorado-ala);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.35rem;
         }
 
-        .card h3 {
-            color: var(--verde-oscuro);
-            margin-bottom: 0.5rem;
-        }
-
-        .precio {
+        .ruta-body h3 {
             font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--verde-medio);
-            margin: 1rem 0;
+            color: var(--verde-bosque);
+            margin-bottom: 0.6rem;
+            line-height: 1.3;
         }
 
-        /* Contacto */
-        .contacto-contenedor {
-            background: var(--blanco);
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        .form-grupo {
+        .ruta-body p {
+            font-size: 0.94rem;
+            color: var(--texto-secundario);
             margin-bottom: 1.2rem;
         }
 
-        .form-grupo label {
+        .ruta-footer {
+            border-top: 1px solid var(--borde-sutil);
+            padding-top: 1.1rem;
+        }
+
+        .precio-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+        }
+
+        .precio-valor {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--verde-hoja);
+        }
+
+        .precio-valor small {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--texto-secundario);
+        }
+
+        .card-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+
+        .btn-itinerario {
+            background: var(--verde-suave);
+            color: var(--verde-bosque);
+            border: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-itinerario:hover {
+            background: #dce8d6;
+        }
+
+        .btn-reservar-card {
+            background: var(--verde-bosque);
+            color: #ffffff;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-reservar-card:hover {
+            background: var(--verde-hoja);
+        }
+
+        /* Sección de Reservación y Cotizador Interactivo */
+        .reserva-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 3rem;
+            background: var(--crema-tarjeta);
+            border-radius: 22px;
+            padding: 3rem;
+            border: 1px solid var(--borde-sutil);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .reserva-info h3 {
+            font-size: 1.85rem;
+            color: var(--verde-bosque);
+            margin-bottom: 1rem;
+        }
+
+        .reserva-info p {
+            color: var(--texto-secundario);
+            margin-bottom: 1.5rem;
+        }
+
+        .beneficios-reserva {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .beneficios-reserva li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.85rem;
+            font-weight: 500;
+            color: var(--verde-bosque);
+        }
+
+        .check-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--verde-suave);
+            color: var(--verde-hoja);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .cotizador-resumen {
+            background: var(--verde-suave);
+            border-radius: 14px;
+            padding: 1.3rem;
+            border-left: 4px solid var(--verde-hoja);
+            margin-bottom: 1.4rem;
+        }
+
+        .cotizador-resumen span {
+            font-size: 0.85rem;
+            color: var(--texto-secundario);
             display: block;
-            margin-bottom: 0.4rem;
-            font-weight: 600;
         }
 
-        .form-grupo input,
-        .form-grupo select,
-        .form-grupo textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+        .cotizador-resumen strong {
+            font-size: 1.65rem;
+            color: var(--verde-bosque);
+        }
+
+        .whatsapp-info-box {
+            background: #f2fbf5;
+            border: 1px solid #bce8cb;
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+
+        .whatsapp-info-box strong {
+            display: block;
+            color: var(--verde-bosque);
             font-size: 1rem;
+            margin-bottom: 0.35rem;
         }
 
-        .mensaje-exito {
+        .whatsapp-info-box p {
+            font-size: 0.9rem;
+            color: var(--texto-secundario);
+            margin-bottom: 0.9rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.1rem;
+        }
+
+        .form-full {
+            grid-column: 1 / -1;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--verde-bosque);
+            margin-bottom: 0.4rem;
+        }
+
+        .campo input,
+        .campo select,
+        .campo textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--borde-sutil);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--crema-fondo);
+            transition: border-color 0.25s, background 0.25s;
+        }
+
+        .campo input:focus,
+        .campo select:focus,
+        .campo textarea:focus {
+            outline: none;
+            border-color: var(--verde-hoja);
+            background: #ffffff;
+        }
+
+        .confirmacion-box {
             display: none;
-            background-color: #d8f3dc;
-            color: var(--verde-oscuro);
-            padding: 1rem;
-            border-radius: 6px;
-            margin-top: 1rem;
+            background: var(--verde-suave);
+            border: 1.5px solid var(--verde-lima);
+            color: var(--verde-bosque);
+            padding: 1.5rem;
+            border-radius: 14px;
+            margin-top: 1.2rem;
             text-align: center;
-            font-weight: 600;
         }
 
-        /* Pie de página */
+        /* Modal Detalle de Itinerario */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 53, 36, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--crema-tarjeta);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            padding: 2.2rem;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            animation: modalIn 0.25s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: var(--verde-suave);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--verde-bosque);
+            cursor: pointer;
+        }
+
+        .modal-dato {
+            font-size: 0.9rem;
+            color: var(--texto-principal);
+            margin-bottom: 0.6rem;
+        }
+
+        .modal-lista {
+            margin: 0.7rem 0 1.2rem 1.2rem;
+            color: var(--texto-secundario);
+        }
+
+        .modal-lista li {
+            margin-bottom: 0.4rem;
+        }
+
+        .modal-costo-box {
+            background: var(--verde-suave);
+            padding: 0.9rem 1.1rem;
+            border-radius: 12px;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+            color: var(--verde-bosque);
+        }
+
+        .modal-acciones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        /* Modal Detalle del Destino - Integración con tema Bosque y Colibrí */
+        .modal-overlay.is-open {
+            display: flex;
+        }
+
+        .modal-destino {
+            border: 1px solid var(--borde-sutil);
+            border-top: 4px solid var(--verde-hoja);
+        }
+
+        .modal-close {
+            top: 18px;
+            right: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background-color: var(--verde-bosque);
+            color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        .modal-encabezado {
+            padding-right: 2.5rem;
+            padding-bottom: 0.85rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--borde-sutil);
+        }
+
+        .modal-subetiqueta {
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-titulo {
+            font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+            color: var(--verde-bosque);
+            line-height: 1.2;
+            margin-bottom: 0.45rem;
+        }
+
+        .modal-dato strong {
+            color: var(--verde-bosque);
+        }
+
+        .modal-descripcion {
+            color: var(--texto-secundario);
+            font-size: 0.98rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .modal-seccion {
+            margin-bottom: 1.1rem;
+        }
+
+        .modal-subtitulo {
+            display: block;
+            color: var(--verde-bosque);
+            font-size: 0.95rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .modal-lista li::marker {
+            color: var(--verde-hoja);
+            font-weight: 700;
+        }
+
+        .modal-costo-box {
+            border: 1px solid var(--borde-sutil);
+            border-left: 4px solid var(--dorado-ala);
+            line-height: 1.5;
+        }
+
+        .modal-costo-box:empty {
+            display: none;
+        }
+
+        .modal-btn-accion {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
         footer {
-            background-color: var(--verde-oscuro);
-            color: var(--blanco);
-            text-align: center;
-            padding: 2rem 5%;
-            margin-top: 2rem;
+            background-color: var(--verde-bosque);
+            color: #e4ede8;
+            padding: 3.5rem 6% 2rem 6%;
         }
 
-        @media (max-width: 600px) {
-            .hero h1 {
-                font-size: 2rem;
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-brand h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col h5 {
+            color: #b7e49e;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            display: block;
+            color: #cbd8d1;
+            text-decoration: none;
+            font-size: 0.92rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #9eb2a7;
+        }
+
+        @media (max-width: 960px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-emblema-card {
+                justify-self: start;
+                max-width: 360px;
+            }
+        }
+
+        @media (max-width: 900px) {
+
+            .esencia-grid,
+            .reserva-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .sello-flotante {
+                position: static;
+                margin-top: 1rem;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo-box {
+                width: 40px;
+                height: 40px;
+            }
+
+            .logo-texto {
+                font-size: 1.25rem;
             }
 
             nav {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--crema-fondo);
+                flex-direction: column;
+                padding: 1.5rem;
+                border-bottom: 1px solid var(--borde-sutil);
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .form-grid,
+            .modal-acciones {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -281,166 +1115,604 @@
 
 <body>
 
-    <!-- Encabezado -->
-    <header>
-        <div class="logo">Buca-<span>Viajes</span></div>
-        <nav>
+    <header id="navbar">
+        <div class="brand-container">
+            <a href="#inicio" class="logo-box" aria-label="Inicio BUCA Viajes Eco-Turísticos">
+                <img src="/imagenes/logo.png" alt="Logo BUCA Viajes Eco-Turísticos">
+            </a>
+            <div class="logo-texto">
+                BUCA
+                <span>Viajes Eco-Turísticos</span>
+            </div>
+        </div>
+
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menú">&#9776;</button>
+
+        <nav id="navLinks">
             <a href="#inicio">Inicio</a>
             <a href="#nosotros">Nosotros</a>
-            <a href="#destinos">Rutas Eco</a>
-            <a href="#contacto">Contacto</a>
+            <a href="#destinos">4 Destinos</a>
+            <a href="#reservar" class="btn-nav">Reservar</a>
         </nav>
     </header>
 
-    <!-- Portada -->
+    <!-- Portada con SVG Integrado -->
     <section id="inicio" class="hero">
-        <h1>Explora la naturaleza sin dejar huella</h1>
-        <p>Descubre experiencias de ecoturismo responsables, senderismo guiado y reservas naturales protegidas con
-            Buca-Viajes.</p>
-        <a href="#destinos" class="btn">Ver Rutas Disponibles</a>
+        <div class="hero-layout">
+            <div class="hero-content">
+                <div class="hero-kicker">Naturaleza • Cultura • Tradiciones del Estado de México</div>
+                <h1>Descubre la esencia viva del norte del Estado de México</h1>
+                <p>Experiencias ecoturísticas, artesanales y culturales en <strong>Valle de San Juan (Atlacomulco),
+                        Parque Ecoturístico El Ocotal (Timilpan), El Oro y Aculco, Pueblos Mágicos</strong>.</p>
+                <div class="hero-cta-group">
+                    <a href="#destinos" class="btn-primary">Explorar Nuestros 4 Destinos</a>
+                    <a href="#reservar" class="btn-outline">Cotizar Salida</a>
+                </div>
+            </div>
+
+            <div class="hero-emblema-card">
+                <svg class="hero-colibri-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-label="Colibrí BUCA Viajes Eco-Turísticos">
+                    <path d="M35 20C54 11 77 18 87 37C92 47 91 59 86 68" stroke="#5c8d36" stroke-width="2.6"
+                        stroke-linecap="round" />
+
+                    <g class="portada-ala-colibri">
+                        <path d="M34 45C24 31 19 19 18 10C25 18 32 27 38 38Z" fill="#4d7c2b" />
+                        <path d="M36 47C26 37 21 28 19 20C27 26 34 34 40 43Z" fill="#9e7638" />
+                        <path d="M38 49C30 42 25 36 22 30C30 34 36 40 42 47Z" fill="#6ea33c" />
+                        <path d="M40 51C33 47 29 43 26 39C33 41 39 45 44 50Z" fill="#9e7638" />
+                    </g>
+
+                    <path d="M34 62L20 75L29 73L24 80L38 66Z" fill="#123524" />
+
+                    <path d="M33 63C36 53 45 43 56 37C61 34 66 36 68 41C69 45 66 49 62 51C57 57 49 64 38 67Z"
+                        fill="#5c8d36" />
+                    <path d="M36 61C41 53 48 47 56 43C53 50 47 57 38 64Z" fill="#9e7638" />
+                    <path d="M56 44C59 44 62 45 64 47C61 50 58 51 55 50Z" fill="#123524" />
+
+                    <path d="M67 41L86 41L67 44Z" fill="#123524" />
+
+                    <circle cx="62" cy="40" r="2.1" fill="#123524" />
+                    <circle cx="62.6" cy="39.4" r="0.7" fill="#ffffff" />
+
+                    <path d="M53 58L66 46L75 55L79 51L88 60" stroke="#123524" stroke-width="2.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+
+                    <path d="M45 67C46 58 53 53 60 54C58 61 52 66 45 67Z" fill="#4d7c2b" />
+                    <path d="M53 68C57 61 65 59 71 62C66 67 60 69 53 68Z" fill="#6ea33c" />
+                </svg>
+                <div class="hero-emblema-titulo">BUCA</div>
+                <div class="hero-emblema-sub">Viajes Eco-Turísticos</div>
+                <p class="hero-emblema-nota">Alfarería, bosques, cascadas e historia en Atlacomulco, Timilpan, El Oro y
+                    Aculco.</p>
+            </div>
+        </div>
     </section>
 
-    <!-- Nosotros -->
+    <!-- Indicadores de Operación -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>4 Rutas</h3>
+            <p>Destinos reales en el Estado de México</p>
+        </div>
+        <div class="stat-item">
+            <h3>Desde $200</h3>
+            <p>Tarifas accesibles por persona</p>
+        </div>
+        <div class="stat-item">
+            <h3>2 Pueblos Mágicos</h3>
+            <p>El Oro y Aculco incluidos</p>
+        </div>
+        <div class="stat-item">
+            <h3>Comercio Local</h3>
+            <p>Apoyo directo a artesanos y productores</p>
+        </div>
+    </div>
+
+    <!-- Nuestra Esencia -->
     <section id="nosotros">
-        <h2 class="titulo-seccion">¿Quiénes Somos?</h2>
-        <p class="subtitulo-seccion">Turismo consciente que conecta viajeros con comunidades locales</p>
-        <div class="nosotros-grid">
-            <div class="nosotros-texto">
-                <h3>Nuestra Misión</h3>
-                <p>En <strong>Buca-Viajes Eco-Turismo</strong> diseñamos expediciones de bajo impacto ambiental.
-                    Trabajamos directamente con guías comunitarios para conservar los ecosistemas y promover una
-                    economía justa en cada destino que visitamos.</p>
-                <div class="valores">
-                    <div class="valor-card">
-                        <h4>🌿 Cero Plásticos</h4>
-                        <p>Fomentamos expediciones libres de residuos de un solo uso.</p>
+        <div class="esencia-grid">
+            <div class="esencia-texto">
+                <span class="section-tag">Quiénes Somos</span>
+                <h2 class="section-title">Naturaleza, tradiciones artesanales y paisajes auténticos</h2>
+                <p>En <strong>BUCA Viajes Eco-Turísticos</strong> conectamos a los viajeros con los rincones más
+                    representativos de <strong>Atlacomulco, Timilpan, El Oro y Aculco</strong> en el Estado de México.
+                </p>
+                <p>Nuestros recorridos celebran la alfarería en barro, los bosques de montaña, la arquitectura histórica
+                    y los sabores regionales, fomentando siempre el respeto ambiental y el consumo local.</p>
+
+                <div class="valores-lista">
+                    <div class="valor-box">
+                        <strong>Tradición Artesanal</strong>
+                        <span>Visita directa a comunidades alfareras, talleres textiles y productores de quesos y
+                            gastronomía regional.</span>
                     </div>
-                    <div class="valor-card">
-                        <h4>🤝 Apoyo Local</h4>
-                        <p>El 80% de cada paquete beneficia directamente a familias anfitrionas.</p>
+                    <div class="valor-box">
+                        <strong>Entornos Naturales</strong>
+                        <span>Bosques, presas, cascadas y espacios recreativos ideales para descansar, caminar y
+                            convivir.</span>
                     </div>
+                </div>
+            </div>
+
+            <div class="esencia-visual">
+                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85"
+                    alt="Bosques y paisajes del Estado de México">
+                <div class="sello-flotante">
+                    <strong>4 Experiencias en Edoméx</strong>
+                    <small>Valle de San Juan, Parque El Ocotal, El Oro y Aculco.</small>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Destinos y Paquetes -->
-    <section id="destinos" style="background-color: #eef5f0;">
-        <h2 class="titulo-seccion">Rutas de Eco-Turismo</h2>
-        <p class="subtitulo-seccion">Elige tu próxima aventura sostenible</p>
+    <!-- Catálogo de 4 Destinos -->
+    <section id="destinos" class="destinos-section">
+        <div class="section-header">
+            <span class="section-tag">Nuestros 4 Destinos</span>
+            <h2 class="section-title">Rutas Eco-Turísticas en el Estado de México</h2>
+            <p class="section-desc">Filtra por tipo de experiencia o abre cada itinerario para ver ubicación,
+                actividades y costos de referencia.</p>
+        </div>
 
-        <div class="paquetes-grid">
-            <!-- Tarjeta 1 -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80"
-                    alt="Bosque de Niebla">
-                <div class="card-body">
+        <div class="filtros-bar">
+            <button class="filtro-pill active" onclick="filtrarDestinos('todos', this)">Todos (4)</button>
+            <button class="filtro-pill" onclick="filtrarDestinos('artesanal', this)">Artesanal y Naturaleza</button>
+            <button class="filtro-pill" onclick="filtrarDestinos('pueblos-magicos', this)">Pueblos Mágicos</button>
+        </div>
+
+        <div class="rutas-grid" id="contenedorRutas">
+            <!-- 1. Valle de San Juan, Atlacomulco -->
+            <article class="ruta-card" data-zona="artesanal">
+                <div class="ruta-img">
+                    <span class="badge-zona">Atlacomulco, Edo. Méx.</span>
+                    <span class="badge-duracion">Alfarería</span>
+                    <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80"
+                        alt="Valle de San Juan, Atlacomulco">
+                </div>
+                <div class="ruta-body">
                     <div>
-                        <span class="etiqueta">Senderismo • 1 Día</span>
-                        <h3>Ruta del Bosque de Niebla</h3>
-                        <p>Caminata interpretativa de flora y fauna nativa, avistamiento de aves al amanecer y desayuno
-                            orgánico comunitario.</p>
+                        <div class="ruta-subtitulo">Experiencia artesanal: tradición en barro</div>
+                        <h3>Valle de San Juan, Atlacomulco</h3>
+                        <p>Comunidad reconocida por su tradición alfarera para conocer piezas de barro, observar a
+                            artesanos y adquirir ollas, cazuelas, jarros y decorativos.</p>
                     </div>
+                    <div class="ruta-footer">
+                        <div class="precio-row">
+                            <span class="precio-valor">$200 MXN <small>/ persona</small></span>
+                        </div>
+                        <div class="card-buttons">
+                            <button class="btn-itinerario" onclick="abrirDetalle(0)">Ver Detalles</button>
+                            <button class="btn-reservar-card"
+                                onclick="preseleccionarDestino('Valle de San Juan, Atlacomulco', 200)">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. Parque Ecoturístico El Ocotal, Timilpan -->
+            <article class="ruta-card" data-zona="artesanal">
+                <div class="ruta-img">
+                    <span class="badge-zona">Timilpan, Edo. Méx.</span>
+                    <span class="badge-duracion">Bosque</span>
+                    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=80"
+                        alt="Parque Ecoturístico El Ocotal, Timilpan">
+                </div>
+                <div class="ruta-body">
                     <div>
-                        <div class="precio">$850 MXN / persona</div>
-                        <a href="#contacto" class="btn" onclick="seleccionarRuta('Ruta del Bosque de Niebla')">Solicitar
-                            Información</a>
+                        <div class="ruta-subtitulo">Un encuentro con la naturaleza</div>
+                        <h3>Parque Ecoturístico El Ocotal, Timilpan</h3>
+                        <p>Espacio natural boscoso en Santiago Maxdá (sobre la carretera Atlacomulco-Timilpan, a ~14 km
+                            de Atlacomulco) con áreas recreativas y convivencia.</p>
                     </div>
+                    <div class="ruta-footer">
+                        <div class="precio-row">
+                            <span class="precio-valor">$330 MXN <small>/ persona</small></span>
+                        </div>
+                        <div class="card-buttons">
+                            <button class="btn-itinerario" onclick="abrirDetalle(1)">Ver Detalles</button>
+                            <button class="btn-reservar-card"
+                                onclick="preseleccionarDestino('Parque Ecoturístico El Ocotal, Timilpan', 330)">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. El Oro, Pueblo Mágico -->
+            <article class="ruta-card" data-zona="pueblos-magicos">
+                <div class="ruta-img">
+                    <span class="badge-zona">Pueblo Mágico</span>
+                    <span class="badge-duracion">Historia y Cultura</span>
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+                        alt="El Oro, Pueblo Mágico">
+                </div>
+                <div class="ruta-body">
+                    <div>
+                        <div class="ruta-subtitulo">Historia, artesanías y paisajes naturales</div>
+                        <h3>El Oro, Pueblo Mágico</h3>
+                        <p>Destino al noroeste del Estado de México, cercano a Atlacomulco, con historia minera, centro
+                            histórico, Centro Artesanal, Teatro Juárez y Presa Brockman.</p>
+                    </div>
+                    <div class="ruta-footer">
+                        <div class="precio-row">
+                            <span class="precio-valor">$310 MXN <small>/ persona</small></span>
+                        </div>
+                        <div class="card-buttons">
+                            <button class="btn-itinerario" onclick="abrirDetalle(2)">Ver Detalles</button>
+                            <button class="btn-reservar-card"
+                                onclick="preseleccionarDestino('El Oro, Pueblo Mágico', 310)">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. Aculco, Pueblo Mágico -->
+            <article class="ruta-card" data-zona="pueblos-magicos">
+                <div class="ruta-img">
+                    <span class="badge-zona">Pueblo Mágico</span>
+                    <span class="badge-duracion">Cascadas y Colonial</span>
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
+                        alt="Aculco, Pueblo Mágico">
+                </div>
+                <div class="ruta-body">
+                    <div>
+                        <div class="ruta-subtitulo">Relajación entre cascadas y arquitectura colonial</div>
+                        <h3>Aculco, Pueblo Mágico</h3>
+                        <p>Calles empedradas, construcciones coloniales, plaza principal, Parroquia y Ex Convento de San
+                            Jerónimo, Cascada de la Concepción, textiles y quesos.</p>
+                    </div>
+                    <div class="ruta-footer">
+                        <div class="precio-row">
+                            <span class="precio-valor">$410 MXN <small>/ persona</small></span>
+                        </div>
+                        <div class="card-buttons">
+                            <button class="btn-itinerario" onclick="abrirDetalle(3)">Ver Detalles</button>
+                            <button class="btn-reservar-card"
+                                onclick="preseleccionarDestino('Aculco, Pueblo Mágico', 410)">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Reservaciones y Cotizador en Tiempo Real -->
+    <section id="reservar">
+        <div class="reserva-wrapper">
+            <div class="reserva-info">
+                <span class="section-tag">Reservaciones y Cotización</span>
+                <h3>Cotiza tu salida a cualquiera de los 4 destinos</h3>
+                <p>Elige el destino y el número de personas para calcular el monto estimado al instante.</p>
+
+                <ul class="beneficios-reserva">
+                    <li><span class="check-icon">&#10003;</span> Valle de San Juan, Atlacomulco — $200 MXN</li>
+                    <li><span class="check-icon">&#10003;</span> Parque Ecoturístico El Ocotal, Timilpan — $330 MXN</li>
+                    <li><span class="check-icon">&#10003;</span> El Oro, Pueblo Mágico — $310 MXN</li>
+                    <li><span class="check-icon">&#10003;</span> Aculco, Pueblo Mágico — $410 MXN</li>
+                </ul>
+
+                <div class="cotizador-resumen">
+                    <span>Total estimado (<strong id="labelPersonas" style="font-size:0.9rem; display:inline;">2
+                            personas</strong>):</span>
+                    <strong id="totalCalculado">$400 MXN</strong>
+                </div>
+
+                <div class="whatsapp-info-box"
+                    style="padding: 0.85rem 1rem; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                    <div>
+                        <strong style="font-size: 0.92rem; margin-bottom: 0.15rem;">¿Dudas antes de reservar?</strong>
+                        <p style="font-size: 0.8rem; line-height: 1.35; margin: 0;">Consulta horarios, puntos de
+                            encuentro o grupos.</p>
+                    </div>
+                    <a id="linkWhatsAppGeneral" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp"
+                        aria-label="Pedir información por WhatsApp" title="Escribir por WhatsApp"
+                        style="width: 42px; height: 42px; padding: 0; border-radius: 50%; flex-shrink: 0;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                            fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12.015 2C6.486 2 2 6.486 2 12.015c0 1.766.462 3.49 1.339 5.01L2 22l5.105-1.338A9.96 9.96 0 0 0 12.015 22c5.529 0 10.015-4.486 10.015-10.015S17.544 2 12.015 2zm0 18.234a8.21 8.21 0 0 1-4.188-1.148l-.3-.178-3.03.794.808-2.954-.195-.31a8.203 8.203 0 0 1-1.26-4.423c0-4.533 3.688-8.221 8.221-8.221s8.221 3.688 8.221 8.221-3.688 8.219-8.277 8.219z" />
+                        </svg>
+                    </a>
                 </div>
             </div>
 
-            <!-- Tarjeta 2 -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
-                    alt="Manglares y Kayak">
-                <div class="card-body">
-                    <div>
-                        <span class="etiqueta">Acuático • 2 Días / 1 Noche</span>
-                        <h3>Travesía en Manglares y Kayak</h3>
-                        <p>Recorrido silencioso en kayak por canales naturales, liberación de tortugas en temporada y
-                            campamento ecológico.</p>
-                    </div>
-                    <div>
-                        <div class="precio">$1,950 MXN / persona</div>
-                        <a href="#contacto" class="btn"
-                            onclick="seleccionarRuta('Travesía en Manglares y Kayak')">Solicitar Información</a>
-                    </div>
-                </div>
-            </div>
+            <div>
+                <form id="formReserva" onsubmit="procesarReserva(event)">
+                    <div class="form-grid">
+                        <div class="campo form-full">
+                            <label for="selectRuta">Destino</label>
+                            <select id="selectRuta" onchange="recalcularTotal()" required>
+                                <option value="Valle de San Juan, Atlacomulco" data-precio="200">Valle de San Juan,
+                                    Atlacomulco — $200 MXN</option>
+                                <option value="Parque Ecoturístico El Ocotal, Timilpan" data-precio="330">Parque
+                                    Ecoturístico El Ocotal, Timilpan — $330 MXN</option>
+                                <option value="El Oro, Pueblo Mágico" data-precio="310">El Oro, Pueblo Mágico — $310
+                                    MXN</option>
+                                <option value="Aculco, Pueblo Mágico" data-precio="410">Aculco, Pueblo Mágico — $410
+                                    MXN</option>
+                            </select>
+                        </div>
 
-            <!-- Tarjeta 3 -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
-                    alt="Cabañas en la Montaña">
-                <div class="card-body">
-                    <div>
-                        <span class="etiqueta">Montaña • Fin de Semana</span>
-                        <h3>Santuario y Cabañas Sustentables</h3>
-                        <p>Hospedaje en cabañas con energía solar, taller de agricultura orgánica, cascadas escondidas y
-                            observación astronómica.</p>
+                        <div class="campo">
+                            <label for="numPersonas">Número de personas</label>
+                            <input type="number" id="numPersonas" min="1" max="50" value="2" oninput="recalcularTotal()"
+                                required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="fechaSalida">Fecha deseada</label>
+                            <input type="date" id="fechaSalida" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="clienteNombre">Nombre completo</label>
+                            <input type="text" id="clienteNombre" placeholder="Ej. Mariana López" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="clienteTelefono">Teléfono / WhatsApp</label>
+                            <input type="tel" id="clienteTelefono" placeholder="Ej. 712 123 4567" required>
+                        </div>
+
+                        <div class="campo form-full">
+                            <label for="clienteNotas">Comentarios o punto de partida</label>
+                            <textarea id="clienteNotas" rows="3"
+                                placeholder="Ej. Salida desde Atlacomulco, interés en artesanías o quesos regionales..."></textarea>
+                        </div>
+
+                        <div class="form-full">
+                            <button type="submit" class="btn-primary"
+                                style="width: 100%; justify-content: center;">Solicitar
+                                Reservación</button>
+                        </div>
                     </div>
-                    <div>
-                        <div class="precio">$2,600 MXN / persona</div>
-                        <a href="#contacto" class="btn"
-                            onclick="seleccionarRuta('Santuario y Cabañas Sustentables')">Solicitar Información</a>
-                    </div>
+                </form>
+
+                <div id="boxConfirmacion" class="confirmacion-box">
+                    <h4 style="font-size: 1.2rem; margin-bottom: 0.4rem;">¡Solicitud de reservación registrada!</h4>
+                    <p id="detalleConfirmacion" style="font-size: 0.95rem;"></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contacto -->
-    <section id="contacto">
-        <h2 class="titulo-seccion">Contáctanos</h2>
-        <p class="subtitulo-seccion">Resolvemos tus dudas sobre fechas, equipamiento y grupos escolares</p>
+    <!-- Modal Detalle del Destino -->
+    <div id="modalItinerario" class="modal-overlay" onclick="cerrarModalExterior(event)" role="dialog" aria-modal="true"
+        aria-labelledby="mTitulo">
+        <div class="modal-box modal-destino">
+            <button type="button" class="modal-close" onclick="cerrarDetalle()" aria-label="Cerrar">&times;</button>
 
-        <div class="contacto-contenedor">
-            <form id="formContacto" onsubmit="enviarFormulario(event)">
-                <div class="form-grupo">
-                    <label for="nombre">Nombre completo</label>
-                    <input type="text" id="nombre" required placeholder="Ej. Sofía Hernández">
-                </div>
-                <div class="form-grupo">
-                    <label for="correo">Correo electrónico</label>
-                    <input type="email" id="correo" required placeholder="ejemplo@correo.com">
-                </div>
-                <div class="form-grupo">
-                    <label for="ruta">Ruta de interés</label>
-                    <select id="ruta">
-                        <option value="Ruta del Bosque de Niebla">Ruta del Bosque de Niebla</option>
-                        <option value="Travesía en Manglares y Kayak">Travesía en Manglares y Kayak</option>
-                        <option value="Santuario y Cabañas Sustentables">Santuario y Cabañas Sustentables</option>
-                    </select>
-                </div>
-                <div class="form-grupo">
-                    <label for="mensaje">Mensaje o fecha estimada</label>
-                    <textarea id="mensaje" rows="4" required placeholder="Escribe aquí tus preguntas..."></textarea>
-                </div>
-                <button type="submit" class="btn" style="width: 100%;">Enviar Consulta</button>
-                <div id="mensajeExito" class="mensaje-exito">
-                    ¡Gracias por escribir a Buca-Viajes! Hemos recibido tu consulta y te responderemos pronto.
-                </div>
-            </form>
+            <div class="modal-encabezado">
+                <span id="mSubtitulo" class="section-tag modal-subetiqueta"></span>
+                <h3 id="mTitulo" class="modal-titulo"></h3>
+                <p id="mUbicacion" class="modal-dato">
+                    <strong>Ubicación:</strong> <span></span>
+                </p>
+            </div>
+
+            <p id="mDesc" class="modal-descripcion"></p>
+
+            <div class="modal-seccion">
+                <strong class="modal-subtitulo">Actividades propuestas:</strong>
+                <ul id="mLista" class="modal-lista"></ul>
+            </div>
+
+            <div id="mCostoExtra" class="modal-costo-box"></div>
+
+            <div class="modal-acciones">
+                <button type="button" id="mBtnReservar" class="btn-primary modal-btn-accion">
+                    Reservar este destino
+                </button>
+                <a id="mBtnWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                    class="btn-whatsapp modal-btn-accion">
+                    Más info por WhatsApp
+                </a>
+            </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Pie de página -->
+    <!-- Pie de Página -->
     <footer>
-        <p><strong>Buca-Viajes Eco-Turismo</strong> • Viaja responsable, conserva el planeta.</p>
-        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Proyecto Informativo • Tel: (55) 1234-5678 •
-            contacto@buca-viajes.com</p>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h4>BUCA Viajes Eco-Turísticos</h4>
+                <p>Experiencias de naturaleza, artesanía, historia y tradiciones en Atlacomulco, Timilpan, El Oro y
+                    Aculco, Estado de México.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Nuestros 4 Destinos</h5>
+                <a href="#destinos" onclick="abrirDetalle(0)">Valle de San Juan, Atlacomulco ($200)</a>
+                <a href="#destinos" onclick="abrirDetalle(1)">Parque El Ocotal, Timilpan ($330)</a>
+                <a href="#destinos" onclick="abrirDetalle(2)">El Oro, Pueblo Mágico ($310)</a>
+                <a href="#destinos" onclick="abrirDetalle(3)">Aculco, Pueblo Mágico ($410)</a>
+            </div>
+            <div class="footer-col">
+                <h5>Contacto</h5>
+                <p>Atlacomulco y norte del Estado de México</p>
+                <p>Tel / WhatsApp: (556) 150-6238</p>
+                <p>reservaciones@bucaviajes.com.mx</p>
+                <p>Lunes a Domingo • 8:00 a 20:00 hrs</p>
+                <a id="linkWhatsAppFooter" href="#" target="_blank" rel="noopener noreferrer">Enviar mensaje por
+                    WhatsApp</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 BUCA Viajes Eco-Turísticos. Todos los derechos reservados.
+        </div>
     </footer>
 
     <script>
-        function seleccionarRuta(nombreRuta) {
-            document.getElementById('ruta').value = nombreRuta;
+        const WHATSAPP_NUMERO = "5215561506238"; // Reemplaza por el número real con código de país
+
+        function construirLinkWhatsApp(mensaje) {
+            return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
         }
 
-        function enviarFormulario(event) {
-            event.preventDefault();
-            document.getElementById('mensajeExito').style.display = 'block';
-            document.getElementById('formContacto').reset();
+        const itinerarios = [
+            {
+                subtitulo: "Experiencia artesanal: tradición en barro",
+                titulo: "Valle de San Juan, Atlacomulco",
+                precio: 200,
+                ubicacion: "Comunidad de Valle de San Juan, municipio de Atlacomulco, Estado de México.",
+                descripcion: "Es una comunidad reconocida por su tradición alfarera. Aquí los visitantes pueden conocer las piezas elaboradas artesanalmente con barro, observar la riqueza cultural de la región y adquirir recuerdos como ollas, cazuelas, jarros y otros artículos decorativos.",
+                actividades: [
+                    "Conocer las artesanías tradicionales.",
+                    "Observar el trabajo de los artesanos.",
+                    "Comprar recuerdos y productos regionales.",
+                    "Tomar fotografías."
+                ],
+                costoDetalle: "<strong>Tarifa del destino:</strong> $200 MXN por persona. Recorrido por la comunidad: gratuito. Compra de artesanías: desde $30 hasta $300 MXN, dependiendo de la pieza (excelente oportunidad para apoyar el comercio local)."
+            },
+            {
+                subtitulo: "Un encuentro con la naturaleza",
+                titulo: "Parque Ecoturístico El Ocotal, Timilpan",
+                precio: 330,
+                ubicacion: "Santiago Maxdá, municipio de Timilpan, Estado de México. Sobre la carretera Atlacomulco-Timilpan, aproximadamente a 14 km de Atlacomulco.",
+                descripcion: "Es un espacio natural rodeado de árboles, vegetación y paisajes boscosos. Es ideal para quienes buscan alejarse del ruido de la ciudad y disfrutar de un ambiente tranquilo. El parque cuenta con espacios recreativos, áreas naturales, actividades familiares y opciones de convivencia.",
+                actividades: [
+                    "Caminatas por áreas verdes.",
+                    "Observación de paisajes.",
+                    "Paseos y fotografías.",
+                    "Convivencia grupal.",
+                    "Recorrido por sus instalaciones.",
+                    "Actividades recreativas."
+                ],
+                costoDetalle: "<strong>Tarifa del destino:</strong> $330 MXN por persona."
+            },
+            {
+                subtitulo: "Historia, artesanías y paisajes naturales",
+                titulo: "El Oro, Pueblo Mágico",
+                precio: 310,
+                ubicacion: "Municipio de El Oro, Estado de México, al noroeste de la entidad y cercano a Atlacomulco.",
+                descripcion: "El Oro es un Pueblo Mágico que destaca por su historia minera, arquitectura tradicional y riqueza artesanal. Es un destino atractivo para quienes disfrutan conocer lugares históricos y adquirir productos elaborados por artesanos. Entre sus atractivos se encuentran la Presa Brockman, el Teatro Juárez, el centro histórico y el Centro Artesanal.",
+                actividades: [
+                    "Recorrido por el centro histórico.",
+                    "Visita al Teatro Juárez (sujeta a disponibilidad).",
+                    "Compra de artesanías.",
+                    "Visita a la Presa Brockman.",
+                    "Fotografías y convivencia en espacios naturales."
+                ],
+                costoDetalle: "<strong>Tarifa del destino:</strong> $310 MXN por persona."
+            },
+            {
+                subtitulo: "Relajación entre cascadas y arquitectura colonial",
+                titulo: "Aculco, Pueblo Mágico",
+                precio: 410,
+                ubicacion: "Municipio de Aculco, Estado de México.",
+                descripcion: "Aculco es un destino que destaca por sus calles empedradas, construcciones coloniales, paisajes naturales y tradiciones artesanales. Es perfecto para disfrutar de un paseo tranquilo, conocer su arquitectura y probar productos regionales.",
+                actividades: [
+                    "Visitar la plaza principal.",
+                    "Conocer la Parroquia y Ex Convento de San Jerónimo.",
+                    "Visitar la Cascada de la Concepción.",
+                    "Comprar textiles y productos artesanales.",
+                    "Degustar quesos y productos regionales."
+                ],
+                costoDetalle: "<strong>Tarifa del destino:</strong> $410 MXN por persona."
+            }
+        ];
+
+        function actualizarEnlacesWhatsApp() {
+            const rutaActual = document.getElementById('selectRuta').value;
+            const personas = document.getElementById('numPersonas').value || 1;
+            const mensaje = `Hola BUCA Viajes Eco-Turísticos, me gustaría recibir más información sobre ${rutaActual} (${personas} persona(s)).`;
+            const url = construirLinkWhatsApp(mensaje);
+
+            document.getElementById('linkWhatsAppGeneral').href = url;
+            document.getElementById('linkWhatsAppFooter').href = construirLinkWhatsApp(
+                "Hola BUCA Viajes Eco-Turísticos, me gustaría recibir más información sobre sus destinos."
+            );
         }
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('navbar');
+            header.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        function filtrarDestinos(zona, boton) {
+            document.querySelectorAll('.filtro-pill').forEach(btn => btn.classList.remove('active'));
+            boton.classList.add('active');
+
+            document.querySelectorAll('#contenedorRutas .ruta-card').forEach(card => {
+                card.style.display = (zona === 'todos' || card.dataset.zona === zona) ? 'flex' : 'none';
+            });
+        }
+
+        function abrirDetalle(index) {
+            const item = itinerarios[index];
+            document.getElementById('mSubtitulo').textContent = item.subtitulo;
+            document.getElementById('mTitulo').textContent = item.titulo;
+            document.querySelector('#mUbicacion span').textContent = item.ubicacion;
+            document.getElementById('mDesc').textContent = item.descripcion;
+            document.getElementById('mCostoExtra').innerHTML = item.costoDetalle;
+
+            const lista = document.getElementById('mLista');
+            lista.innerHTML = '';
+            item.actividades.forEach(act => {
+                const li = document.createElement('li');
+                li.textContent = act;
+                lista.appendChild(li);
+            });
+
+            document.getElementById('mBtnReservar').onclick = () => {
+                cerrarDetalle();
+                preseleccionarDestino(item.titulo, item.precio);
+            };
+
+            document.getElementById('mBtnWhatsApp').href = construirLinkWhatsApp(
+                `Hola BUCA Viajes Eco-Turísticos, quiero más información sobre el destino "${item.titulo}".`
+            );
+
+            document.getElementById('modalItinerario').style.display = 'flex';
+        }
+
+        function cerrarDetalle() {
+            document.getElementById('modalItinerario').style.display = 'none';
+        }
+
+        function cerrarModalExterior(e) {
+            if (e.target.id === 'modalItinerario') cerrarDetalle();
+        }
+
+        function recalcularTotal() {
+            const select = document.getElementById('selectRuta');
+            const precioUnitario = Number(select.options[select.selectedIndex].dataset.precio);
+            const personas = Math.max(1, Number(document.getElementById('numPersonas').value) || 1);
+            const total = precioUnitario * personas;
+
+            document.getElementById('labelPersonas').textContent = personas === 1 ? '1 persona' : `${personas} personas`;
+            document.getElementById('totalCalculado').textContent = `$${total.toLocaleString('es-MX')} MXN`;
+            actualizarEnlacesWhatsApp();
+        }
+
+        function preseleccionarDestino(nombre, precio) {
+            const select = document.getElementById('selectRuta');
+            select.value = nombre;
+            recalcularTotal();
+            document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function procesarReserva(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('clienteNombre').value;
+            const ruta = document.getElementById('selectRuta').value;
+            const personas = document.getElementById('numPersonas').value;
+            const fecha = document.getElementById('fechaSalida').value;
+            const total = document.getElementById('totalCalculado').textContent;
+            const folio = 'BUCA-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('detalleConfirmacion').innerHTML =
+                `Hola <strong>${nombre}</strong>, tu solicitud con folio <strong>${folio}</strong> para <strong>${ruta}</strong> (${personas} persona(s) el ${fecha}) por un total estimado de <strong>${total}</strong> ha sido registrada.`;
+            document.getElementById('boxConfirmacion').style.display = 'block';
+            document.getElementById('formReserva').reset();
+            recalcularTotal();
+        }
+
+        document.getElementById('fechaSalida').min = new Date().toISOString().split('T')[0];
+        actualizarEnlacesWhatsApp();
     </script>
 
 </body>
